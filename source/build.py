@@ -1,9 +1,11 @@
 """Rebuild the four static pages from this directory. Uses Python's standard library."""
+from hashlib import sha256
 from html import escape as h
 import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+STYLE_VERSION = sha256((ROOT / "assets/site.css").read_bytes()).hexdigest()[:12]
 PAPERS = json.loads((ROOT / "source/papers.json").read_text())
 HOST = "https://alexspagn.github.io/"
 EMAIL = "alessio.spagnoletti@etu.u-paris.fr"
@@ -32,7 +34,7 @@ def document(title, desc, base, path, body):
 <link rel="canonical" href="{HOST}{path}"><link rel="icon" href="{base}assets/icon.png" type="image/png">
 <meta name="theme-color" content="#f8f6f0"><meta property="og:type" content="website"><meta property="og:title" content="{h(title)}"><meta property="og:description" content="{h(desc)}"><meta property="og:url" content="{HOST}{path}">
 <meta property="og:image" content="{HOST}og.png"><meta property="og:image:alt" content="Alessio Spagnoletti — Computational imaging"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="{base}assets/site.css"><script src="{base}assets/compare.js" defer></script></head>
+<link rel="stylesheet" href="{base}assets/site.css?v={STYLE_VERSION}"><script src="{base}assets/compare.js" defer></script></head>
 <body>{header(base)}{body}{footer(base)}</body></html>
 '''
 
@@ -54,7 +56,7 @@ def row(p):
 def homepage():
     body = f'''<main id="main" class="wrap">
 <section class="hero" aria-labelledby="name">
-<div class="intro"><p class="eyebrow"><span class="rule"></span>Applied mathematics</p>
+<div class="intro">
 <h1 id="name">Alessio <em>Spagnoletti</em></h1>
 <p class="intro-copy">I’m a PhD candidate at Université Paris Cité. I study how generative models can recover images and video from incomplete or noisy measurements.</p>
 <div class="hero-links"><a class="button" href="#research">Explore my research <span aria-hidden="true">↓</span></a><a class="text-link" href="{CV}">View CV <span class="file-type">PDF</span></a></div></div>
@@ -64,13 +66,13 @@ def homepage():
 <span class="image-tag left">Observation</span><span class="image-tag right">Restoration</span>
 <div class="divider" aria-hidden="true"><span>‹&nbsp;›</span></div>
 <input class="slider" type="range" min="0" max="100" value="47" hidden aria-label="Compare the observation and the LATINO-PRO restoration" aria-valuetext="47 percent observation">
-</div><figcaption><a href="https://latino-pro.github.io/">LATINO-PRO {arrow(True)}</a><span>Image restoration</span></figcaption></figure>
+</div><figcaption><a href="https://latino-pro.github.io/">LATINO-PRO {arrow(True)}</a></figcaption></figure>
 </section>
 <section class="research" id="research" aria-labelledby="research-title"><div class="section-top"><h2 id="research-title">Research papers</h2><span class="period">2024–2026</span></div>
 <div class="papers">{''.join(row(p) for p in PAPERS)}</div></section>
 <section class="about" id="about" aria-labelledby="about-title"><div><p class="eyebrow"><span class="rule"></span>Background</p><h2 id="about-title">About me</h2></div>
 <div><p>I’m a doctoral researcher in applied mathematics at MAP5, Université Paris Cité, supervised by Andrés Almansa and Marcelo Pereyra. I work on Bayesian inverse problems, diffusion and consistency models, and computational imaging.</p>
-<p>Before my PhD, I studied mathematics at the Università di Pisa and Scuola Normale Superiore and spent a year in the MVA program at ENS Paris-Saclay.</p>
+<p>Before my PhD, I studied mathematics at the Università di Pisa and Scuola Normale Superiore and spent a year in the MVA program at ENS Paris-Saclay. During my research internship at the AstroParticule &amp; Cosmologie (APC) laboratory and the Instituto de Astrofísica de Canarias (IAC), I worked on reconstructing galaxy images from telescope observations.</p>
 <div class="about-links"><a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a><a class="text-link" href="{CV}">Full CV <span class="file-type">PDF</span></a></div></div></section>
 </main>'''
     return document(NAME + " · Computational Imaging", "Research papers, project pages and CV of Alessio Spagnoletti, PhD candidate in applied mathematics at Université Paris Cité.", "", "", body)

@@ -50,7 +50,7 @@ nav .nav-cv { border: 1px solid #aeb1a3; padding: 7px 12px; border-radius: 2px; 
 .eyebrow, .metadata, .period, .file-type, .image-tag { font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .eyebrow { color: var(--rust); display: flex; align-items: center; gap: 10px; }
 .rule { display: inline-block; width: 23px; height: 2px; background: var(--rust); flex: 0 0 auto; }
-.intro h1 { font-size: clamp(2.25rem, 3.8vw, 3.25rem); line-height: 1.05; letter-spacing: -.025em; margin: 16px 0 18px; }
+.intro h1 { font-size: clamp(1.75rem, 2.8vw, 2.25rem); line-height: 1.12; letter-spacing: -.02em; margin: 0 0 16px; }
 .intro h1 em { font-weight: 400; color: var(--rust); padding-right: .04em; }
 .intro-copy { max-width: 510px; font-size: clamp(16px, 1.35vw, 19px); line-height: 1.58; }
 .hero-links, .resources { flex-wrap: wrap; gap: 20px 25px; margin-top: 25px; }
