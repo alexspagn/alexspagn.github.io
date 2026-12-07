@@ -1,0 +1,80 @@
+[
+  {
+    "short": "BAM!",
+    "title": "BAM! Bayesian Anything Model: a foundation model for generative computational imaging",
+    "subtitle": "A foundation model for generative computational imaging",
+    "display": "BAM! Bayesian Anything Model",
+    "authors": ["Alessio Spagnoletti", "Charlesquin Kemajou Mbakam", "Jonathan Spence", "Andrés Almansa", "Marcelo Pereyra"],
+    "venue": "Preprint", "year": 2026, "arxiv": "2609.39660", "thumb": "bam",
+    "url": "https://bayesian-anything-model.github.io/",
+    "summary": "One model draws posterior samples across imaging tasks by taking the measurement and its forward operator as inputs."
+  },
+  {
+    "short": "Iterating Consistency Models",
+    "title": "Iterating Consistency Models: Stability, Error Bounds and Noise Schedules",
+    "display": "Iterating Consistency Models",
+    "subtitle": "Stability, error bounds and noise schedules",
+    "authors": ["Alessio Spagnoletti", "Abdul-Lateef Haji-Ali", "Andrés Almansa", "Alain Oliviero Durmus", "Eric Moulines", "Marcelo Pereyra"],
+    "venue": "Preprint", "year": 2026, "arxiv": "2610.03414", "thumb": "icms", "slug": "iterating-consistency-models",
+    "summary": "When does another denoising step improve a sample? We study how the choice of noise levels affects the error of a multistep consistency sampler.",
+    "sections": [
+      ["Why the schedule matters", "A consistency model can generate a sample in one step. Running it several times gives the model more chances to refine the sample, but each approximate denoising step also introduces error. The balance depends on the noise level at each iteration."],
+      ["What the bound explains", "We model each iteration as a noising step followed by an approximate denoising step. Under stability assumptions, our error bound tracks two effects separately. Larger noise levels early in the schedule can reduce the influence of the starting distribution. Smaller levels near the end limit the bias that survives in the final sample."],
+      ["Checking the theory on trained models", "We estimate contraction and one-step error for trained latent consistency models. The measured profiles follow the shapes predicted by the analysis, providing quantities that can guide the choice of a sampling schedule."]
+    ],
+    "figureAlt": "Two plots compare measured contraction profiles with fitted analytical curves for Stable Diffusion 1.5 LCM and TrigFlow LCM.",
+    "caption": "Measured contraction profiles for two trained consistency models, alongside the fitted curves predicted by the analysis. Figure 2 of the paper."
+  },
+  {
+    "short": "CWGF",
+    "title": "Consistency Regularised Gradient Flows for Inverse Problems",
+    "display": "Consistency Regularised Gradient Flows",
+    "subtitle": "For inverse problems",
+    "authors": ["Alessio Spagnoletti", "Tim Y. J. Wang", "Marcelo Pereyra", "O. Deniz Akyildiz"],
+    "venue": "NeurIPS", "year": 2026, "arxiv": "2605.07907", "thumb": "cwgf", "slug": "cwgf",
+    "code": "https://github.com/akyildiz-group/CWGF-release",
+    "summary": "We use a single gradient flow to update both a text prompt and a distribution of possible images as we solve an inverse problem.",
+    "sections": [
+      ["Learning a prompt from a measurement", "A pretrained text-to-image model provides a prior over possible images. For restoration, the observation is available but the right prompt is unknown. A poorly chosen prompt can steer the reconstruction toward details that the measurement does not support."],
+      ["A coupled gradient flow", "We evolve the prompt embedding in Euclidean space and the distribution of image latents in Wasserstein space. The two updates share information, so the prompt adapts while the solver samples reconstructions compatible with the observation."],
+      ["Reconstruction in a few evaluations", "Pairing the flow with a distilled latent model keeps the number of neural evaluations low. The solver avoids backpropagation through the autoencoder. The paper evaluates this trade-off between computational cost and image quality across several imaging inverse problems."]
+    ],
+    "figureAlt": "A blurry observation and two stages of CWGF reconstruction, with prior samples illustrating how the optimized prompt changes.",
+    "caption": "As the flow evolves, the prompt and the reconstruction adapt together. The lower images show how the prompt changes samples from the prior. Figure 1 of the paper."
+  },
+  {
+    "short": "LVTINO",
+    "title": "LVTINO: LAtent Video consisTency INverse sOlver for High Definition Video Restoration",
+    "display": "LVTINO", "subtitle": "Latent video consistency for high-definition video restoration",
+    "authors": ["Alessio Spagnoletti", "Andrés Almansa", "Marcelo Pereyra"],
+    "venue": "ICLR", "year": 2026, "arxiv": "2510.01339", "thumb": "lvtino",
+    "url": "https://latino-pro.github.io/LVTINO/",
+    "summary": "A video consistency prior restores detail across frames while preserving the motion in a sequence."
+  },
+  {
+    "short": "LATINO-PRO",
+    "title": "LATINO-PRO: LAtent consisTency INverse sOlver with PRompt Optimization",
+    "display": "LATINO-PRO", "subtitle": "Latent consistency inverse solver with prompt optimization",
+    "authors": ["Alessio Spagnoletti", "Jean Prost", "Andrés Almansa", "Nicolas Papadakis", "Marcelo Pereyra"],
+    "venue": "ICCV", "year": 2025, "arxiv": "2503.12615", "thumb": "latino-pro",
+    "url": "https://latino-pro.github.io/",
+    "summary": "An image restoration method that learns its text prompt directly from the observed measurements."
+  },
+  {
+    "short": "Bayesian Deconvolution of Astronomical Images",
+    "title": "Bayesian Deconvolution of Astronomical Images with Diffusion Models: Quantifying Prior-Driven Features in Reconstructions",
+    "display": "Bayesian Deconvolution of Astronomical Images",
+    "subtitle": "Quantifying prior-driven features in diffusion reconstructions",
+    "authors": ["Alessio Spagnoletti", "Alexandre Boucaud", "Marc Huertas-Company", "Wassim Kabalan", "Biswajit Biswas"],
+    "venue": "NeurIPS · ML and the Physical Sciences Workshop", "year": 2024, "arxiv": "2411.19158", "thumb": "astro", "slug": "astronomical-deconvolution",
+    "code": "https://github.com/astrodeepnet/diffusion4astro",
+    "summary": "When a galaxy comes into focus, which details come from the telescope? We use posterior sampling to quantify where a diffusion prior influences the reconstruction.",
+    "sections": [
+      ["Recovering galaxy structure", "Ground-based telescope images blur together fine details of a galaxy. We train a diffusion prior on high-resolution cosmological simulations and combine it with a model of how the telescope forms an observation. Pixel scale and redshift enter the model explicitly."],
+      ["Comparing reconstructions with Hubble", "We apply diffusion posterior sampling to Hyper Suprime-Cam observations and compare the results with Hubble Space Telescope images. Drawing several plausible reconstructions lets us examine the uncertainty behind a visually sharp result."],
+      ["Which features can we trust?", "A sharp feature may owe more to the learned population of galaxies than to the individual observation. We introduce a variance-based diagnostic to locate regions where the prior has a strong influence, a distinction that matters when interpreting reconstructed structure."]
+    ],
+    "figureAlt": "Three views of a galaxy field showing the ground-based observation, the Hubble reference and a sample reconstructed by diffusion.",
+    "caption": "The ground-based observation, the Hubble Space Telescope reference, and a diffusion posterior sample of the same field. Example from the public Diffusion4Astro repository."
+  }
+]
