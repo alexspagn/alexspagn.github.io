@@ -55,7 +55,7 @@ def homepage():
     body = f'''<main id="main" class="wrap">
 <section class="hero" aria-labelledby="name">
 <div class="intro"><p class="eyebrow"><span class="rule"></span>Applied mathematics</p>
-<h1 id="name">Alessio<br><em>Spagnoletti</em></h1>
+<h1 id="name">Alessio <em>Spagnoletti</em></h1>
 <p class="intro-copy">I’m a PhD candidate at Université Paris Cité. I study how generative models can recover images and video from incomplete or noisy measurements.</p>
 <div class="hero-links"><a class="button" href="#research">Explore my research <span aria-hidden="true">↓</span></a><a class="text-link" href="{CV}">View CV <span class="file-type">PDF</span></a></div></div>
 <figure class="demo"><div class="image-compare" data-compare>
@@ -70,7 +70,7 @@ def homepage():
 <div class="papers">{''.join(row(p) for p in PAPERS)}</div></section>
 <section class="about" id="about" aria-labelledby="about-title"><div><p class="eyebrow"><span class="rule"></span>Background</p><h2 id="about-title">About me</h2></div>
 <div><p>I’m a doctoral researcher in applied mathematics at MAP5, Université Paris Cité, supervised by Andrés Almansa and Marcelo Pereyra. I work on Bayesian inverse problems, diffusion and consistency models, and computational imaging.</p>
-<p>Before my PhD, I studied mathematics at the Università di Pisa and Scuola Normale Superiore and spent a year in the MVA program at ENS Paris-Saclay. During a research internship in Paris and Tenerife, I worked on reconstructing galaxy images from telescope observations.</p>
+<p>Before my PhD, I studied mathematics at the Università di Pisa and Scuola Normale Superiore and spent a year in the MVA program at ENS Paris-Saclay.</p>
 <div class="about-links"><a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a><a class="text-link" href="{CV}">Full CV <span class="file-type">PDF</span></a></div></div></section>
 </main>'''
     return document(NAME + " · Computational Imaging", "Research papers, project pages and CV of Alessio Spagnoletti, PhD candidate in applied mathematics at Université Paris Cité.", "", "", body)

@@ -68,7 +68,7 @@
     "authors": ["Alessio Spagnoletti", "Alexandre Boucaud", "Marc Huertas-Company", "Wassim Kabalan", "Biswajit Biswas"],
     "venue": "NeurIPS · ML and the Physical Sciences Workshop", "year": 2024, "arxiv": "2411.19158", "thumb": "astro", "slug": "astronomical-deconvolution",
     "code": "https://github.com/astrodeepnet/diffusion4astro",
-    "summary": "When a galaxy comes into focus, which details come from the telescope? We use posterior sampling to quantify where a diffusion prior influences the reconstruction.",
+    "summary": "We use a diffusion model to reconstruct galaxy images from blurred telescope observations. We estimate which details are supported by the observations and which rely mainly on patterns the model learned during training.",
     "sections": [
       ["Recovering galaxy structure", "Ground-based telescope images blur together fine details of a galaxy. We train a diffusion prior on high-resolution cosmological simulations and combine it with a model of how the telescope forms an observation. Pixel scale and redshift enter the model explicitly."],
       ["Comparing reconstructions with Hubble", "We apply diffusion posterior sampling to Hyper Suprime-Cam observations and compare the results with Hubble Space Telescope images. Drawing several plausible reconstructions lets us examine the uncertainty behind a visually sharp result."],
