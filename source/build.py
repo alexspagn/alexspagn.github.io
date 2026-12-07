@@ -9,6 +9,7 @@ STYLE_VERSION = sha256((ROOT / "assets/site.css").read_bytes()).hexdigest()[:12]
 PAPERS = json.loads((ROOT / "source/papers.json").read_text())
 HOST = "https://alexspagn.github.io/"
 EMAIL = "alessio.spagnoletti@etu.u-paris.fr"
+LINKEDIN = "https://www.linkedin.com/in/alessio-spagnoletti/"
 SCHOLAR = "https://scholar.google.com/citations?user=Xmr-06oAAAAJ"
 CV = "Alessio-Spagnoletti-CV.pdf"
 NAME = "Alessio Spagnoletti"
@@ -25,7 +26,7 @@ def header(base):
 </div></header>'''
 
 def footer(base):
-    return f'''<footer><div class="wrap footer-inner"><span>{NAME}</span><div><a href="mailto:{EMAIL}">Email</a><a href="https://github.com/alexspagn">GitHub {arrow(True)}</a><a href="{SCHOLAR}">Scholar {arrow(True)}</a></div></div></footer>'''
+    return f'''<footer><div class="wrap footer-inner"><span>{NAME}</span><div><a href="mailto:{EMAIL}">Email</a><a href="https://github.com/alexspagn">GitHub {arrow(True)}</a><a href="{LINKEDIN}">LinkedIn {arrow(True)}</a><a href="{SCHOLAR}">Google Scholar {arrow(True)}</a></div></div></footer>'''
 
 def document(title, desc, base, path, body):
     return f'''<!doctype html>
@@ -59,7 +60,8 @@ def homepage():
 <div class="intro">
 <h1 id="name">Alessio <em>Spagnoletti</em></h1>
 <p class="intro-copy">I’m a PhD candidate at Université Paris Cité. I study how generative models can recover images and video from incomplete or noisy measurements.</p>
-<div class="hero-links"><a class="button" href="#research">Explore my research <span aria-hidden="true">↓</span></a><a class="text-link" href="{CV}">View CV <span class="file-type">PDF</span></a></div></div>
+<div class="hero-links"><a class="button" href="#research">Explore my research <span aria-hidden="true">↓</span></a><a class="text-link" href="{CV}">View CV <span class="file-type">PDF</span></a>
+<a class="text-link" href="{LINKEDIN}">LinkedIn {arrow(True)}</a><a class="text-link" href="{SCHOLAR}">Google Scholar {arrow(True)}</a></div></div>
 <figure class="demo"><div class="image-compare" data-compare>
 <img class="restored" width="600" height="600" src="assets/reconstruction.webp" alt="A restored tabby cat with fine detail visible around its eyes and whiskers.">
 <div class="degraded"><img width="600" height="600" src="assets/measurement.webp" alt="The same cat in the blurred input image."></div>
