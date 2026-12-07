@@ -112,7 +112,7 @@ def homepage():
 <section class="research" id="research" aria-labelledby="research-title"><div class="section-top"><h2 id="research-title">Research papers</h2><span class="period">2024–2026</span></div>
 <div class="papers">{''.join(row(p) for p in PAPERS)}</div></section>
 <section class="about" id="about" aria-labelledby="about-title"><div><p class="eyebrow"><span class="rule"></span>Background</p><h2 id="about-title">About me</h2></div>
-<div><p>I’m a doctoral researcher in applied mathematics at MAP5, Université Paris Cité, supervised by Andrés Almansa and Marcelo Pereyra. I work on Bayesian inverse problems, diffusion and consistency models, and computational imaging.</p>
+<div><p>I’m a doctoral researcher in applied mathematics at MAP5, Université Paris Cité, supervised by <a href="https://scholar.google.com/citations?user=e1pFlV0AAAAJ" aria-label="Andrés Almansa on Google Scholar">Andrés Almansa</a> and <a href="https://scholar.google.com/citations?user=ep85sxQAAAAJ" aria-label="Marcelo Pereyra on Google Scholar">Marcelo Pereyra</a>. I work on Bayesian inverse problems, diffusion and consistency models, and computational imaging.</p>
 <p>Before my PhD, I studied mathematics at the Università di Pisa and Scuola Normale Superiore and spent a year in the MVA program at ENS Paris-Saclay. During my research internship at the AstroParticule &amp; Cosmologie (APC) laboratory and the Instituto de Astrofísica de Canarias (IAC), I worked on reconstructing galaxy images from telescope observations.</p>
 <div class="about-links"><a class="text-link" href="mailto:{EMAIL}">{EMAIL}</a><a class="text-link" href="{CV}">Full CV <span class="file-type">PDF</span></a></div></div></section>
 </main>'''

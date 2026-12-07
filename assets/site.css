@@ -96,6 +96,7 @@ h2 { font-size: clamp(42px, 4.1vw, 59px); line-height: 1.04; letter-spacing: -.0
 .about h2 { margin-top: 13px; }
 .about p:not(.eyebrow) { line-height: 1.65; }
 .about p + p { margin-top: 14px; }
+.about p a { text-decoration: underline; text-underline-offset: .16em; }
 .about-links { gap: 12px 24px; flex-wrap: wrap; margin-top: 17px; }
 footer { border-top: 1px solid var(--line); }
 .footer-inner { justify-content: space-between; gap: 20px; padding: 24px 0; font-size: 13px; color: var(--dim); }
